@@ -3,6 +3,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT_FOLDER_ID = "1Wc7JGA7jKKOTY6ZH5xoQJVRArr2mNo_6";
+export const TRACKED_ACCOUNTS = [
+  "ERICSOHN__22",
+  "JAKEYBAEEE",
+  "KEBEANMOON",
+  "LEESANGYEON_HQ",
+  "OFFICL_THEBOYZ (IST_THEBOYZ)",
+  "THEBOYZ_OFFICL",
+  "THEBOYZJAPAN",
+  "WE_THE_BOYZ",
+  "YOUNGHOONSTAFF",
+];
 
 const memberRules = [
   ["Group photo", /group photo/iu],
@@ -40,7 +51,7 @@ function compactMedia(node) {
 
 export function normalizeArchive(raw) {
   const media = raw.nodes.filter((node) => node.type === "file").map(compactMedia).filter((item) => item.kind !== "other").sort((a, b) => b.date - a.date || a.name.localeCompare(b.name));
-  const accounts = [...new Set(media.map((item) => item.account))].sort((a, b) => a.localeCompare(b));
+  const accounts = [...new Set([...TRACKED_ACCOUNTS, ...media.map((item) => item.account).filter((name) => name !== "Unsorted")])].sort((a, b) => a.localeCompare(b));
   return {
     generatedAt: raw.generatedAt,
     sourceFolderId: ROOT_FOLDER_ID,
